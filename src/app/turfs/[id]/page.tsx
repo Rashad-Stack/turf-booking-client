@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 
@@ -22,7 +22,7 @@ type Turf = {
   owner: Owner;
 };
 
-export default function TurfPage() {
+function TurfPageContent() {
   const params = useParams();
   const API = process.env.NEXT_PUBLIC_API_URL ?? "";
 
@@ -130,6 +130,7 @@ export default function TurfPage() {
         return;
       }
       const data = (await res.json()) as { booking?: { id: string } };
+      setBookingError("");
       setBookingSuccess(data.booking?.id ?? null);
     } catch (err) {
       setBookingError(err instanceof Error ? err.message : "Failed to create booking");
@@ -241,7 +242,10 @@ export default function TurfPage() {
                 required
                 min={today}
                 value={date}
-                onChange={(e) => setDate(e.target.value)}
+                onChange={(e) => {
+                  setDate(e.target.value);
+                  setBookingError("");
+                }}
                 className="px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
               />
             </div>
@@ -249,7 +253,10 @@ export default function TurfPage() {
               <label className="text-sm font-medium text-zinc-700">Start time</label>
               <select
                 value={startTime}
-                onChange={(e) => setStartTime(e.target.value)}
+                onChange={(e) => {
+                  setStartTime(e.target.value);
+                  setBookingError("");
+                }}
                 className="px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
               >
                 {timeOptions.map((t) => (
@@ -263,7 +270,10 @@ export default function TurfPage() {
               <label className="text-sm font-medium text-zinc-700">End time</label>
               <select
                 value={endTime}
-                onChange={(e) => setEndTime(e.target.value)}
+                onChange={(e) => {
+                  setEndTime(e.target.value);
+                  setBookingError("");
+                }}
                 className="px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
               >
                 {timeOptions.map((t) => (
@@ -313,5 +323,13 @@ export default function TurfPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function TurfPage() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <TurfPageContent />
+    </Suspense>
   );
 }

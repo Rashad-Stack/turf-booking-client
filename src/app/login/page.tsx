@@ -177,12 +177,13 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-4 w-full">
               <GoogleLogin
                 onSuccess={handleGoogleSuccess}
                 onError={handleGoogleError}
                 type="standard"
                 text="signin_with"
+                containerProps={{ className: "w-full" }}
               />
             </div>
 

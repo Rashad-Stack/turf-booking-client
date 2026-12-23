@@ -99,12 +99,13 @@ export default function RegisterPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential: credentialResponse.credential ?? "" }),
       });
+      let data = (await res.json().catch(() => ({}))) as RegisterResponse;
+      console.log("GOOGLE LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as RegisterResponse;
         setGoogleError(data.message || "Google login failed");
         return;
       }
-      const data = (await res.json()) as RegisterResponse;
+      data = (await res.json()) as RegisterResponse;
       const user = data.data?.user ?? data.user;
       if (user?.role) {
         redirectByRole(user.role);

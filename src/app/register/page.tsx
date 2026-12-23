@@ -77,7 +77,6 @@ export default function RegisterPage() {
         body: JSON.stringify({ name, email, password, role }),
       });
       const data = (await res.json().catch(() => ({}))) as RegisterResponse;
-      console.log("EMAIL LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
         setError(data.message || "Registration failed");
         return;
@@ -108,7 +107,6 @@ export default function RegisterPage() {
         body: JSON.stringify({ credential: credentialResponse.credential ?? "" }),
       });
       const data = (await res.json().catch(() => ({}))) as RegisterResponse;
-      console.log("GOOGLE LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
         setGoogleError(data.message || "Google login failed");
         return;

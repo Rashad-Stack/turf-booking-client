@@ -71,7 +71,6 @@ export default function LoginPage() {
         body: JSON.stringify({ email, password }),
       });
       const data = (await res.json().catch(() => ({}))) as LoginResponse;
-      console.log("EMAIL LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
         setError(data.message || "Login failed");
         return;
@@ -102,7 +101,6 @@ export default function LoginPage() {
         body: JSON.stringify({ credential: credentialResponse.credential ?? "" }),
       });
       const data = (await res.json().catch(() => ({}))) as LoginResponse;
-      console.log("GOOGLE LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
         setGoogleError(data.message || "Google login failed");
         return;

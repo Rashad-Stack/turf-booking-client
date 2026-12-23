@@ -234,10 +234,13 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-zinc-50 font-sans">
       <div className="max-w-6xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-2xl font-bold text-zinc-900">Admin Dashboard</h1>
+          <div>
+            <h1 className="text-2xl font-bold text-zinc-900">Admin Dashboard</h1>
+            <p className="text-sm text-zinc-500">Manage users, turfs, and payments</p>
+          </div>
           <Link
             href="/"
-            className="text-sm text-blue-600 hover:text-blue-700"
+            className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:text-blue-700"
           >
             Browse turfs
           </Link>

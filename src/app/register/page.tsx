@@ -74,14 +74,17 @@ export default function RegisterPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password, role }),
       });
+      const data = (await res.json().catch(() => ({}))) as RegisterResponse;
+      console.log("EMAIL LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as RegisterResponse;
         setError(data.message || "Registration failed");
         return;
       }
-      const data = (await res.json()) as RegisterResponse;
-      if (data.user?.role) {
-        redirectByRole(data.user.role);
+      const user = data.data?.user ?? data.user;
+      if (user?.role) {
+        redirectByRole(user.role);
+      } else {
+        setError("Registration succeeded but no user returned");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed");

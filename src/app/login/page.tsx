@@ -68,14 +68,17 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+      const data = (await res.json().catch(() => ({}))) as LoginResponse;
+      console.log("EMAIL LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as LoginResponse;
         setError(data.message || "Login failed");
         return;
       }
-      const data = (await res.json()) as LoginResponse;
-      if (data.user?.role) {
-        redirectByRole(data.user.role);
+      const user = data.data?.user ?? data.user;
+      if (user?.role) {
+        redirectByRole(user.role);
+      } else {
+        setError("Login succeeded but no user returned");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed");

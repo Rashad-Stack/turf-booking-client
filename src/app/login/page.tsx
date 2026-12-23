@@ -8,9 +8,10 @@ import {
   GoogleOAuthProvider,
   CredentialResponse,
 } from "@react-oauth/google";
+import { saveToken } from "@/lib/auth";
 
 const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
-const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+const API = "";
 
 type Role = "ADMIN" | "OWNER" | "PLAYER";
 
@@ -26,6 +27,7 @@ type LoginResponse = {
   message?: string;
   user?: User;
   data?: { user?: User };
+  token?: string;
 };
 
 export default function LoginPage() {
@@ -74,6 +76,9 @@ export default function LoginPage() {
         setError(data.message || "Login failed");
         return;
       }
+      if (data.token) {
+        saveToken(data.token);
+      }
       const user = data.data?.user ?? data.user;
       if (user?.role) {
         redirectByRole(user.role);
@@ -101,6 +106,9 @@ export default function LoginPage() {
       if (!res.ok) {
         setGoogleError(data.message || "Google login failed");
         return;
+      }
+      if (data.token) {
+        saveToken(data.token);
       }
       const user = data.data?.user ?? data.user;
       if (user?.role) {

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { authHeaders } from "@/lib/auth";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+const API = "";
 
 type User = {
   id: string;
@@ -53,6 +54,7 @@ export default function PlayerDashboard() {
       try {
         const res = await fetch(`${API}/api/auth/me`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (res.status === 401 || !res.ok) {
           if (!cancelled) router.push("/login");
@@ -79,6 +81,7 @@ export default function PlayerDashboard() {
       try {
         const res = await fetch(`${API}/api/bookings/mine`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (!res.ok) {
           if (!cancelled) setError("Failed to load bookings");
@@ -133,6 +136,7 @@ export default function PlayerDashboard() {
       const res = await fetch(`${API}/api/payments/checkout/${bookingId}`, {
         method: "POST",
         credentials: "include",
+        headers: authHeaders(),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { message?: string };
@@ -156,6 +160,7 @@ export default function PlayerDashboard() {
       const res = await fetch(`${API}/api/bookings/${bookingId}/cancel`, {
         method: "PATCH",
         credentials: "include",
+        headers: authHeaders(),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { message?: string };
@@ -173,6 +178,7 @@ export default function PlayerDashboard() {
     try {
       const res = await fetch(`${API}/api/bookings/mine`, {
         credentials: "include",
+        headers: authHeaders(),
       });
       if (!res.ok) {
         setError("Failed to load bookings");

@@ -3,8 +3,9 @@
 import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { authHeaders } from "@/lib/auth";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+const API = "";
 
 function SuccessPageInner() {
   const searchParams = useSearchParams();
@@ -27,7 +28,7 @@ function SuccessPageInner() {
         const res = await fetch(`${API}/api/payments/verify`, {
           method: "POST",
           credentials: "include",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...authHeaders() },
           body: JSON.stringify({ sessionId: sid }),
         });
         if (!res.ok) {

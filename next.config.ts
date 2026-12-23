@@ -25,6 +25,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "https://turf-booking-server-9ssv.onrender.com/api/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

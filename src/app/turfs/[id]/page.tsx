@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { authHeaders } from "@/lib/auth";
 
 type Owner = {
   id: string;
@@ -24,7 +25,7 @@ type Turf = {
 
 function TurfPageContent() {
   const params = useParams();
-  const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+  const API = "";
 
   const [id, setId] = useState<string>("");
   const [turf, setTurf] = useState<Turf | null>(null);
@@ -64,6 +65,7 @@ function TurfPageContent() {
       try {
         const res = await fetch(`${API}/api/turfs/${id}`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (!res.ok) {
           const data = (await res.json().catch(() => ({}))) as {
@@ -115,7 +117,7 @@ function TurfPageContent() {
       const res = await fetch(`${API}/api/bookings`, {
         method: "POST",
         credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ turfId: id, date, startTime, endTime }),
       });
       if (res.status === 401) {
@@ -145,6 +147,7 @@ function TurfPageContent() {
       const res = await fetch(`${API}/api/payments/checkout/${bookingSuccess}`, {
         method: "POST",
         credentials: "include",
+        headers: authHeaders(),
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as {

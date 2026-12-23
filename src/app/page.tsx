@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { authHeaders } from "@/lib/auth";
 
 type Turf = {
   id: string;
@@ -15,7 +16,7 @@ type Turf = {
 type Sort = "newest" | "priceAsc" | "priceDesc";
 
 export default function Home() {
-  const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+  const API = "";
 
   const [turfs, setTurfs] = useState<Turf[]>([]);
   const [areas, setAreas] = useState<string[]>([]);
@@ -33,6 +34,7 @@ export default function Home() {
       try {
         const res = await fetch(`${API}/api/turfs/areas`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (!res.ok) throw new Error("Failed to load areas");
         const data = await res.json();
@@ -62,6 +64,7 @@ export default function Home() {
         });
         const res = await fetch(`${API}/api/turfs?${params}`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (!res.ok) throw new Error("Failed to load turfs");
         const data = await res.json();

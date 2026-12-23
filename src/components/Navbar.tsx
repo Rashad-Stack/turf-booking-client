@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { clearToken, authHeaders } from "@/lib/auth";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+const API = "";
 
 type User = {
   id: string;
@@ -24,6 +25,7 @@ export default function Navbar() {
       try {
         const res = await fetch(`${API}/api/auth/me`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (res.status === 401 || !res.ok) {
           if (!cancelled) setUser(null);
@@ -46,10 +48,12 @@ export default function Navbar() {
       await fetch(`${API}/api/auth/logout`, {
         method: "POST",
         credentials: "include",
+        headers: authHeaders(),
       });
     } catch {
       // ignore logout errors; still clear local state
     }
+    clearToken();
     setUser(null);
     router.push("/login");
   };

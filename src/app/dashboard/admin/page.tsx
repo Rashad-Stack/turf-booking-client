@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { authHeaders } from "@/lib/auth";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "";
+const API = "";
 
 type User = {
   id: string;
@@ -80,6 +81,7 @@ export default function AdminDashboard() {
       try {
         const res = await fetch(`${API}/api/auth/me`, {
           credentials: "include",
+          headers: authHeaders(),
         });
         if (res.status === 401 || !res.ok) {
           if (!cancelled) router.push("/login");
@@ -116,9 +118,9 @@ export default function AdminDashboard() {
   const fetchData = async () => {
     try {
       const [sRes, uRes, pRes] = await Promise.all([
-        fetch(`${API}/api/admin/stats`, { credentials: "include" }),
-        fetch(`${API}/api/admin/users`, { credentials: "include" }),
-        fetch(`${API}/api/payments/admin`, { credentials: "include" }),
+        fetch(`${API}/api/admin/stats`, { credentials: "include", headers: authHeaders() }),
+        fetch(`${API}/api/admin/users`, { credentials: "include", headers: authHeaders() }),
+        fetch(`${API}/api/payments/admin`, { credentials: "include", headers: authHeaders() }),
       ]);
       if (!sRes.ok) {
         setError("Failed to load stats");
@@ -168,7 +170,7 @@ export default function AdminDashboard() {
       const res = await fetch(`${API}/api/admin/users/${id}/role`, {
         method: "PATCH",
         credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ role }),
       });
       if (!res.ok) {
@@ -188,7 +190,7 @@ export default function AdminDashboard() {
       const res = await fetch(`${API}/api/admin/users/${id}/block`, {
         method: "PATCH",
         credentials: "include",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders() },
         body: JSON.stringify({ isBlocked }),
       });
       if (!res.ok) {
@@ -207,6 +209,7 @@ export default function AdminDashboard() {
     try {
       const res = await fetch(`${API}/api/admin/users`, {
         credentials: "include",
+        headers: authHeaders(),
       });
       if (!res.ok) {
         setError("Failed to load users");

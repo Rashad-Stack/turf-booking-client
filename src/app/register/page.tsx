@@ -132,7 +132,7 @@ export default function RegisterPage() {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
                   placeholder="Full name"
                 />
               </div>
@@ -144,7 +144,7 @@ export default function RegisterPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
                   placeholder="you@example.com"
                 />
               </div>
@@ -156,7 +156,7 @@ export default function RegisterPage() {
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  className="w-full bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
                 />
               </div>
               <div>
@@ -166,7 +166,7 @@ export default function RegisterPage() {
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value as Role)}
-                  className="w-full px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
+                  className="w-full bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
                 >
                   <option value="PLAYER">Player</option>
                   <option value="OWNER">Turf Owner</option>
@@ -190,7 +190,7 @@ export default function RegisterPage() {
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t border-zinc-200"></span>
               </div>
-              <div className="relative flex justify-center text-xs uppercase font-medium text-zinc-400">
+              <div className="relative flex justify-center text-xs uppercase font-medium text-zinc-500">
                 <span className="bg-white px-2">or</span>
               </div>
             </div>

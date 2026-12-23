@@ -103,7 +103,7 @@ export default function Home() {
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-zinc-700">Search</label>
             <input
-              className="px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+              className="bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -115,7 +115,7 @@ export default function Home() {
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-zinc-700">Area</label>
             <select
-              className="px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
+              className="bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
               value={selectedArea}
               onChange={(e) => {
                 setSelectedArea(e.target.value);
@@ -133,7 +133,7 @@ export default function Home() {
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-zinc-700">Sort</label>
             <select
-              className="px-3 py-2 border border-zinc-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none bg-white"
+              className="bg-white text-zinc-900 border border-zinc-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
               value={sort}
               onChange={(e) => {
                 setSort(e.target.value as Sort);
@@ -167,7 +167,7 @@ export default function Home() {
                     <p className="text-sm font-medium text-zinc-900 mt-1">
                       BDT {turf.pricePerHour}/hour
                     </p>
-                    <p className="text-xs text-zinc-500 mt-1">by {turf.owner.name}</p>
+                    <p className="text-xs text-zinc-600 mt-1">by {turf.owner.name}</p>
                     <Link
                       href={`/turfs/${turf.id}`}
                       className="mt-3 block text-center text-sm font-medium text-blue-600 hover:text-blue-700 underline"

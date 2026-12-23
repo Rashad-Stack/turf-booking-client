@@ -326,7 +326,7 @@ export default function AdminDashboard() {
                         <select
                           value={u.role}
                           onChange={(e) => handleRoleChange(u.id, e.target.value)}
-                          className="px-2 py-1 rounded border border-zinc-300 text-sm bg-white focus:ring-2 focus:ring-blue-500 outline-none"
+                          className="bg-white text-zinc-900 border border-zinc-300 rounded-md px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-green-600 focus:border-green-600"
                         >
                           <option value="PLAYER">Player</option>
                           <option value="OWNER">Owner</option>

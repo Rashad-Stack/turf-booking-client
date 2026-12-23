@@ -93,13 +93,12 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential: credentialResponse.credential ?? "" }),
       });
-      let data = (await res.json().catch(() => ({}))) as LoginResponse;
+      const data = (await res.json().catch(() => ({}))) as LoginResponse;
       console.log("GOOGLE LOGIN STATUS", res.status, data.message);
       if (!res.ok) {
         setGoogleError(data.message || "Google login failed");
         return;
       }
-      data = (await res.json()) as LoginResponse;
       const user = data.data?.user ?? data.user;
       if (user?.role) {
         redirectByRole(user.role);

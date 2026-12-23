@@ -25,6 +25,7 @@ type LoginResponse = {
   success?: boolean;
   message?: string;
   user?: User;
+  data?: { user?: User };
 };
 
 export default function LoginPage() {
@@ -98,8 +99,9 @@ export default function LoginPage() {
         return;
       }
       const data = (await res.json()) as LoginResponse;
-      if (data.user?.role) {
-        redirectByRole(data.user.role);
+      const user = data.data?.user ?? data.user;
+      if (user?.role) {
+        redirectByRole(user.role);
       }
     } catch (err) {
       setGoogleError(err instanceof Error ? err.message : "Google login failed");

@@ -25,6 +25,7 @@ type RegisterResponse = {
   success?: boolean;
   message?: string;
   user?: User;
+  data?: { user?: User };
 };
 
 export default function RegisterPage() {
@@ -104,8 +105,9 @@ export default function RegisterPage() {
         return;
       }
       const data = (await res.json()) as RegisterResponse;
-      if (data.user?.role) {
-        redirectByRole(data.user.role);
+      const user = data.data?.user ?? data.user;
+      if (user?.role) {
+        redirectByRole(user.role);
       }
     } catch (err) {
       setGoogleError(err instanceof Error ? err.message : "Google login failed");
